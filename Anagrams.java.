@@ -13,3 +13,5 @@ import java.util.Map;
 public class Anagrams {
 
     public static void main(String[] args) {
+        // Add the filename as a String 
+        String name = "ulysses.text";
