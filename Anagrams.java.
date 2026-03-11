@@ -15,6 +15,7 @@ public class Anagrams {
     public static void main(String[] args) {
         // Add the filename as a String 
         String name = "ulysses.text";
+
         Map<String, List<String>> anagMap = new HashMap<String, List<String>>();
 
         try {
@@ -25,7 +26,7 @@ public class Anagrams {
                 // Separate line into words using whitespace 
                 String[] words = line.split("\\s+");
 
-                 for (String word : words) {
+                for (String word : words) {
                     // Remove punctuation, keep only letters
                     String cleaned = cleanWord(word);
 
@@ -41,51 +42,39 @@ public class Anagrams {
                     if (!anagMap.containsKey(signature)) {
                         anagMap.put(signature, new ArrayList<String>());
                     }
+
                     anagMap.get(signature).add(cleaned);
                 }
             }
-            
+
             reader.close();
             System.out.println("Finished reading file: " + name);
-            
+
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
             return;
         }
 
-        // // Add to map
-                    if (!anagMap.containsKey(signature)) {
-                        anagMap.put(signature, new ArrayList<String>());
-                    }
-                    anagMap.get(signature).add(cleaned);
-                }
-            }
-            
-            reader.close();
-            System.out.println("Finished reading file: " + name);
-            
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-            return;
-        }
+        // Display the anagrams
+        printAnagrams(anagMap);
+    }
 
-        // Dispaly the anagrams
-        printAnagrams(anagMap);
-        printAnagrams(anagMap);
-        }
-     public static String cleanWord(String word) {
+    public static String cleanWord(String word) {
         // Replace anything that's not a letter with empty space
         String cleaned = word.replaceAll("[^a-zA-Z]", "");
         return cleaned.toLowerCase();
-    } 
-    //Add getSignature method to create sorted letter signature
+    }
+
+    // Add getSignature method to create sorted letter signature
     public static String getSignature(String word) {
         char[] chars = word.toCharArray();
         Arrays.sort(chars);
         return new String(chars);
-            }
+    }
+
     public static void printAnagrams(Map<String, List<String>> map) {
         System.out.println("\nAnagram Groups Found:\n");
+
         for (Map.Entry<String, List<String>> entry : map.entrySet()) {
             List<String> words = entry.getValue();
 
@@ -95,15 +84,14 @@ public class Anagrams {
 
                 for (int i = 0; i < words.size(); i++) {
                     System.out.print(words.get(i));
+
                     if (i < words.size() - 1) {
                         System.out.print(", ");
                     }
                 }
+
                 System.out.println();
             }
         }
     }
 }
-
-                
-                    
