@@ -72,4 +72,15 @@ public class Anagrams {
         // Dispaly the anagrams
         printAnagrams(anagMap);
         printAnagrams(anagMap);
+        }
+     public static String cleanWord(String word) {
+        // Replace anything that's not a letter with empty space
+        String cleaned = word.replaceAll("[^a-zA-Z]", "");
+        return cleaned.toLowerCase();
+    } 
+    //Add getSignature method to create sorted letter signature
+    public static String getSignature(String word) {
+        char[] chars = word.toCharArray();
+        Arrays.sort(chars);
+        return new String(chars);
                     
