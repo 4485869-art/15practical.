@@ -36,4 +36,40 @@ public class Anagrams {
 
                     // Create signature-letters sorted in alphabetical order
                     String signature = getSignature(cleaned);
+
+                    // Add to map
+                    if (!anagMap.containsKey(signature)) {
+                        anagMap.put(signature, new ArrayList<String>());
+                    }
+                    anagMap.get(signature).add(cleaned);
+                }
+            }
+            
+            reader.close();
+            System.out.println("Finished reading file: " + name);
+            
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+            return;
+        }
+
+        // // Add to map
+                    if (!anagMap.containsKey(signature)) {
+                        anagMap.put(signature, new ArrayList<String>());
+                    }
+                    anagMap.get(signature).add(cleaned);
+                }
+            }
+            
+            reader.close();
+            System.out.println("Finished reading file: " + name);
+            
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+            return;
+        }
+
+        // Dispaly the anagrams
+        printAnagrams(anagMap);
+        printAnagrams(anagMap);
                     
