@@ -28,3 +28,12 @@ public class Anagrams {
                  for (String word : words) {
                     // Remove punctuation, keep only letters
                     String cleaned = cleanWord(word);
+
+                    // Skip empty spaces
+                    if (cleaned.isEmpty()) {
+                        continue;
+                    }
+
+                    // Create signature-letters sorted in alphabetical order
+                    String signature = getSignature(cleaned);
+                    
