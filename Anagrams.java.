@@ -16,3 +16,15 @@ public class Anagrams {
         // Add the filename as a String 
         String name = "ulysses.text";
         Map<String, List<String>> anagMap = new HashMap<String, List<String>>();
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(name));
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                // Separate line into words using whitespace 
+                String[] words = line.split("\\s+");
+
+                 for (String word : words) {
+                    // Remove punctuation, keep only letters
+                    String cleaned = cleanWord(word);
